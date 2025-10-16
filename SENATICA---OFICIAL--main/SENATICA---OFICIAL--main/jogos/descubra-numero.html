@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra o Número - π Senática</title>
+    <link rel="shortcut icon" href="../img/icon2.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .blue-box {
+            width: 100vw;
+            height: 267px;
+            background-color: #224289;
+            margin-left: calc(-50vw + 50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+
+        }
+
+        .game-container {
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .game-info {
+            background: var(--background-white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .number-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin: 20px 0;
+            min-height: 80px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .number-input {
+            width: 100px;
+            padding: 15px;
+            font-size: 1.5em;
+            text-align: center;
+            border: 3px solid var(--primary-blue);
+            border-radius: 10px;
+        }
+
+        .feedback {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .feedback.high {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+
+        .feedback.low {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 2px solid #bee5eb;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .attempts-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .attempt-item {
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            background: var(--background-white);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--accent-orange);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-pi">π Sen</span>ática
+                </a>
+            </h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../paginas/dia-a-dia.html">No dia a dia</a></li>
+                    <li><a href="jogos.html">Jogos</a></li>
+                    <li><a href="../paginas/matematica-ti.html">Matemática na TI</a></li>
+                    <li><a href="../paginas/videos.html">Vídeos</a></li>
+                    <li><a href="../paginas/sobre.html">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="blue-box">
+                    <h1>Descubra o Número</h1>
+                    <p>Teste suas habilidades de dedução matemática!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="game-container">
+            <div class="game-info">
+                <h2>Estou pensando em um número entre 1 e 100</h2>
+                <p>Consegue adivinhar qual é?</p>
+
+                <div class="number-display" id="numberDisplay">?</div>
+
+                <div class="input-group">
+                    <input type="number" id="guessInput" class="number-input" min="1" max="100" placeholder="1-100">
+                    <button onclick="checkGuess()" class="btn-game">Enviar</button>
+                </div>
+
+                <div class="feedback" id="feedback">
+                    Digite um número e clique em Enviar
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="attemptsCount">0</div>
+                        <div>Tentativas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="minNumber">1</div>
+                        <div>Mínimo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="maxNumber">100</div>
+                        <div>Máximo</div>
+                    </div>
+                </div>
+
+                <h4>Suas Tentativas:</h4>
+                <div class="attempts-list" id="attemptsList">
+                    <!-- Tentativas serão listadas aqui -->
+                </div>
+
+                <div class="game-controls">
+                    <button onclick="startNewGame()" class="btn-game">Novo Jogo</button>
+                    <button onclick="showHint()" class="btn-game" style="background: #17a2b8;">Dica</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-text">
+            <p>Feito por alunos do Senac - Feira de Ciências 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        let secretNumber;
+        let attempts;
+        let attemptsList;
+        let minRange;
+        let maxRange;
+
+        function initializeGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            attemptsList = [];
+            minRange = 1;
+            maxRange = 100;
+
+            updateDisplay();
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').textContent = 'Digite um número e clique em Enviar';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').focus();
+        }
+
+        function checkGuess() {
+            const guessInput = document.getElementById('guessInput');
+            const guess = parseInt(guessInput.value);
+            const feedback = document.getElementById('feedback');
+
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                feedback.textContent = 'Por favor, digite um número entre 1 e 100';
+                feedback.className = 'feedback';
+                return;
+            }
+
+            attempts++;
+            attemptsList.push(guess);
+
+            if (guess === secretNumber) {
+                feedback.textContent = `🎉 Parabéns! Você acertou em ${attempts} tentativas!`;
+                feedback.className = 'feedback correct';
+                document.getElementById('numberDisplay').textContent = secretNumber;
+                document.getElementById('numberDisplay').style.color = 'var(--accent-orange)';
+            } else if (guess < secretNumber) {
+                feedback.textContent = '📈 Muito baixo! Tente um número maior.';
+                feedback.className = 'feedback low';
+                minRange = Math.max(minRange, guess + 1);
+            } else {
+                feedback.textContent = '📉 Muito alto! Tente um número menor.';
+                feedback.className = 'feedback high';
+                maxRange = Math.min(maxRange, guess - 1);
+            }
+
+            updateDisplay();
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        function updateDisplay() {
+            document.getElementById('attemptsCount').textContent = attempts;
+            document.getElementById('minNumber').textContent = minRange;
+            document.getElementById('maxNumber').textContent = maxRange;
+
+            const attemptsListElement = document.getElementById('attemptsList');
+            attemptsListElement.innerHTML = attemptsList.map(attempt =>
+                `<div class="attempt-item">Tentativa ${attemptsList.indexOf(attempt) + 1}: ${attempt}</div>`
+            ).join('');
+        }
+
+        function startNewGame() {
+            initializeGame();
+            document.getElementById('numberDisplay').textContent = '?';
+            document.getElementById('numberDisplay').style.color = 'var(--primary-blue)';
+        }
+
+        function showHint() {
+            const hints = [
+                `Dica: O número é ${secretNumber % 2 === 0 ? 'par' : 'ímpar'}`,
+                `Dica: O número está entre ${Math.floor(secretNumber / 10) * 10} e ${Math.ceil(secretNumber / 10) * 10}`,
+                `Dica: A soma dos dígitos é ${String(secretNumber).split('').reduce((a, b) => parseInt(a) + parseInt(b), 0)}`
+            ];
+
+            const randomHint = hints[Math.floor(Math.random() * hints.length)];
+            document.getElementById('feedback').textContent = randomHint;
+            document.getElementById('feedback').className = 'feedback';
+        }
+
+        // Permitir enviar com Enter
+        document.getElementById('guessInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkGuess();
+            }
+        });
+
+        // Inicializar o jogo quando a página carregar
+        document.addEventListener('DOMContentLoaded', initializeGame);
+    </script>
+</body>
+
+</html>
